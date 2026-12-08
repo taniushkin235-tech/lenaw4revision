@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lena's Homework — This is / It is + Short e</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --wine: #5C1E2E;
+    --wine-dark: #42131F;
+    --gold: #B8873A;
+    --gold-light: #F5EBD6;
+    --bg: #F3E8E2;
+    --card: #FDF9F6;
+    --ink: #2A191E;
+    --muted: #6E585E;
+    --green: #3D6B52;
+    --green-bg: #E7F2EC;
+    --red: #9B2E22;
+    --red-bg: #FBEAE8;
+    --border: #E5D4CB;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    padding: 16px;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .topbar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 6px 20px rgba(92, 30, 46, 0.06);
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .badge-pill {
+    background: var(--wine);
+    color: #FFF9F5;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    letter-spacing: 0.3px;
+  }
+
+  .score-pill {
+    background: var(--gold-light);
+    color: var(--wine);
+    border: 1px solid var(--gold);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, var(--wine) 0%, var(--wine-dark) 100%);
+    color: #FFF9F5;
+    border-radius: 24px;
+    padding: 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 26px rgba(92, 30, 46, 0.14);
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #FFE9BF;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 26px;
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+
+  .hero p {
+    color: #F4E6E1;
+    font-size: 15px;
+  }
+
+  .tip-box {
+    background: var(--gold-light);
+    border-left: 4px solid var(--gold);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-top: 14px;
+    color: var(--ink);
+    font-size: 14px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 6px 20px rgba(92, 30, 46, 0.05);
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .step-num {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--gold);
+  }
+
+  h2 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 20px;
+    color: var(--wine);
+    margin-bottom: 6px;
+  }
+
+  .instr {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+
+  .word-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+  }
+
+  .sound-card {
+    background: #FFFDFB;
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 12px;
+    text-align: center;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+
+  .sound-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--gold);
+  }
+
+  .emoji-big {
+    font-size: 28px;
+    margin-bottom: 6px;
+  }
+
+  .word-label {
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--wine);
+  }
+
+  .ipa-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .btn-listen {
+    background: var(--gold-light);
+    color: var(--wine);
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .btn-listen:hover {
+    background: var(--gold);
+    color: #fff;
+  }
+
+  .q-item {
+    border-top: 1px dashed var(--border);
+    padding-top: 14px;
+    margin-top: 14px;
+  }
+
+  .q-item:first-of-type {
+    border-top: none;
+    padding-top: 0;
+    margin-top: 0;
+  }
+
+  .q-prompt {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .opt-btn {
+    background: #FFFDFB;
+    border: 1.5px solid var(--border);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 9px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .opt-btn:hover {
+    border-color: var(--wine);
+  }
+
+  .opt-btn.selected {
+    background: var(--wine);
+    color: #FFF9F5;
+    border-color: var(--wine);
+  }
+
+  .opt-btn.correct {
+    background: var(--green-bg);
+    color: var(--green);
+    border-color: var(--green);
+  }
+
+  .opt-btn.wrong {
+    background: var(--red-bg);
+    color: var(--red);
+    border-color: var(--red);
+  }
+
+  .input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  textarea,
+  select {
+    font-family: inherit;
+    font-size: 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 12px;
+    background: #FFFDFB;
+    color: var(--ink);
+  }
+
+  input[type="text"]:focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+    border-color: var(--wine);
+  }
+
+  .short-input {
+    width: 150px;
+  }
+
+  .wide-input {
+    width: 100%;
+  }
+
+  .feedback {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    min-height: 18px;
+  }
+
+  .feedback.ok {
+    color: var(--green);
+  }
+
+  .feedback.bad {
+    color: var(--red);
+  }
+
+  .actions-bar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .btn-primary {
+    background: var(--wine);
+    color: #FFF9F5;
+    border: none;
+    border-radius: 14px;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .btn-primary:hover {
+    background: var(--wine-dark);
+  }
+
+  .btn-secondary {
+    background: var(--gold-light);
+    color: var(--wine);
+    border: 1.5px solid var(--gold);
+    border-radius: 14px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .mood-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .mood-btn {
+    background: #FFFDFB;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .mood-btn.active {
+    background: var(--wine);
+    color: #FFF9F5;
+    border-color: var(--wine);
+  }
+
+  .summary-box {
+    background: #FFFDFB;
+    border: 1.5px solid var(--gold);
+    border-radius: 18px;
+    padding: 18px;
+    margin-top: 14px;
+  }
+
+  .status-msg {
+    margin-top: 12px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <span class="badge-pill">BRIGHTON • LILY &amp; MAX</span>
+        <strong>Lena's Homework</strong>
+      </div>
+      <div class="score-pill" id="scorePill">Score: 0 / 12</div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-tag">GRADE 3 • HOME PRACTICE</div>
+      <h1>This is / It is + Short /e/</h1>
+      <p>Hi Lena! Take your time. You did great last time — let's practice step by step with Lily and Max.</p>
+      <div class="tip-box">
+        <strong>Short /e/ sound tip:</strong> Say <strong>/e/</strong> like a quick, friendly smile — <strong>pen, pet, red, bed, ten</strong>.
+      </div>
+    </div>
+
+    <!-- Part 1: Warm-up & Short /e/ Listen -->
+    <div class="card">
+      <div class="step-header">
+        <span class="step-num">Part 1 • Short /e/ Sounds</span>
+        <button class="btn-listen" onclick="speakText('This is a red pen. It is a pet. Ten hens in a bed.')">🔊 Hear all</button>
+      </div>
+      <h2>Listen &amp; Say Short /e/</h2>
+      <p class="instr">Tap each word to hear a clear English voice and say it out loud.</p>
+      <div class="word-grid">
+        <div class="sound-card">
+          <div class="emoji-big">🖊️</div>
+          <div class="word-label">pen</div>
+          <div class="ipa-label">/pen/</div>
+          <button class="btn-listen" onclick="speakText('pen')">🔊 Listen</button>
+        </div>
+        <div class="sound-card">
+          <div class="emoji-big">🐶</div>
+          <div class="word-label">pet</div>
+          <div class="ipa-label">/pet/</div>
+          <button class="btn-listen" onclick="speakText('pet')">🔊 Listen</button>
+        </div>
+        <div class="sound-card">
+          <div class="emoji-big">❤️</div>
+          <div class="word-label">red</div>
+          <div class="ipa-label">/red/</div>
+          <button class="btn-listen" onclick="speakText('red')">🔊 Listen</button>
+        </div>
+        <div class="sound-card">
+          <div class="emoji-big">🛏️</div>
+          <div class="word-label">bed</div>
+          <div class="ipa-label">/bed/</div>
+          <button class="btn-listen" onclick="speakText('bed')">🔊 Listen</button>
+        </div>
+        <div class="sound-card">
+          <div class="emoji-big">🔟</div>
+          <div class="word-label">ten</div>
+          <div class="ipa-label">/ten/</div>
+          <button class="btn-listen" onclick="speakText('ten')">🔊 Listen</button>
+        </div>
+        <div class="sound-card">
+          <div class="emoji-big">🐔</div>
+          <div class="word-label">hen</div>
+          <div class="ipa-label">/hen/</div>
+          <button class="btn-listen" onclick="speakText('hen')">🔊 Listen</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Part 2: Choose This is or It is -->
+    <div class="card">
+      <div class="step-header">
+        <span class="step-num">Part 2 • Grammar Choice (4 pts)</span>
+      </div>
+      <h2>Choose "This is" or "It is"</h2>
+      <p class="instr">Pick the best match for each picture and sentence.</p>
+
+      <div class="q-item" data-qid="q1">
+        <div class="q-prompt">1. 🐶 Max is right here! ___ my puppy Max. <button class="btn-listen" onclick="speakText('This is my puppy Max.')">🔊</button></div>
+        <div class="opts">
+          <button class="opt-btn" onclick="pickChoice('q1', this, 'This is')">This is</button>
+          <button class="opt-btn" onclick="pickChoice('q1', this, 'It is')">It is</button>
+        </div>
+        <div class="feedback" id="fb-q1"></div>
+      </div>
+
+      <div class="q-item" data-qid="q2">
+        <div class="q-prompt">2. 🖊️ Look at the desk: ___ a red pen. <button class="btn-listen" onclick="speakText('It is a red pen.')">🔊</button></div>
+        <div class="opts">
+          <button class="opt-btn" onclick="pickChoice('q2', this, 'This is')">This is</button>
+          <button class="opt-btn" onclick="pickChoice('q2', this, 'It is')">It is</button>
+        </div>
+        <div class="feedback" id="fb-q2"></div>
+      </div>
+
+      <div class="q-item" data-qid="q3">
+        <div class="q-prompt">3. 🎒 Lily shows her bag: ___ my school bag. <button class="btn-listen" onclick="speakText('This is my school bag.')">🔊</button></div>
+        <div class="opts">
+          <button class="opt-btn" onclick="pickChoice('q3', this, 'This is')">This is</button>
+          <button class="opt-btn" onclick="pickChoice('q3', this, 'It is')">It is</button>
+        </div>
+        <div class="feedback" id="fb-q3"></div>
+      </div>
+
+      <div class="q-item" data-qid="q4">
+        <div class="q-prompt">4. 🛏️ In Lily's room: ___ a soft bed. <button class="btn-listen" onclick="speakText('It is a soft bed.')">🔊</button></div>
+        <div class="opts">
+          <button class="opt-btn" onclick="pickChoice('q4', this, 'This is')">This is</button>
+          <button class="opt-btn" onclick="pickChoice('q4', this, 'It is')">It is</button>
+        </div>
+        <div class="feedback" id="fb-q4"></div>
+      </div>
+    </div>
+
+    <!-- Part 3: Short /e/ Sound Detective -->
+    <div class="card">
+      <div class="step-header">
+        <span class="step-num">Part 3 • Phonics Short /e/ (4 pts)</span>
+      </div>
+      <h2>Which Word Has Short /e/?</h2>
+      <p class="instr">Tap the word with the short /e/ sound (like in <strong>pen</strong>).</p>
+
+      <div class="q-item" data-qid="q5">
+        <div class="q-prompt">5. Listen and choose: <button class="btn-listen" onclick="speakText('bag, bed, cat')">🔊 Hear words</button></div>
+        <div class="opts">
+          <button class="opt-btn" onclick="pickChoice('q5', this, 'bag')">bag</button>
+          <button class="opt-btn" onclick="pickChoice('q5', this, 'bed')">bed</button>
+          <button class="opt-btn" onclick="pickChoice('q5', this, 'cat')">cat</button>
+        </div>
+        <div class="feedback" id="fb-q5"></div>
+      </div>
+
+      <div class="q-item" data-qid="q6">
+        <div class="q-prompt">6. Listen and choose: <button class="btn-listen" onclick="speakText('dog, ten, sun')">🔊 Hear words</button></div>
+        <div class="opts">
+          <button class="opt-btn" onclick="pickChoice('q6', this, 'dog')">dog</button>
+          <button class="opt-btn" onclick="pickChoice('q6', this, 'ten')">ten</button>
+          <button class="opt-btn" onclick="pickChoice('q6', this, 'sun')">sun</button>
+        </div>
+        <div class="feedback" id="fb-q6"></div>
+      </div>
+
+      <div class="q-item" data-qid="q7">
+        <div class="q-prompt">7. Listen and choose: <button class="btn-listen" onclick="speakText('hat, red, pig')">🔊 Hear words</button></div>
+        <div class="opts">
+          <button class="opt-btn" onclick="pickChoice('q7', this, 'hat')">hat</button>
+          <button class="opt-btn" onclick="pickChoice('q7', this, 'red')">red</button>
+          <button class="opt-btn" onclick="pickChoice('q7', this, 'pig')">pig</button>
+        </div>
+        <div class="feedback" id="fb-q7"></div>
+      </div>
+
+      <div class="q-item" data-qid="q8">
+        <div class="q-prompt">8. Listen and choose: <button class="btn-listen" onclick="speakText('pen, cup, map')">🔊 Hear words</button></div>
+        <div class="opts">
+          <button class="opt-btn" onclick="pickChoice('q8', this, 'pen')">pen</button>
+          <button class="opt-btn" onclick="pickChoice('q8', this, 'cup')">cup</button>
+          <button class="opt-btn" onclick="pickChoice('q8', this, 'map')">map</button>
+        </div>
+        <div class="feedback" id="fb-q8"></div>
+      </div>
+    </div>
+
+    <!-- Part 4: Type & Complete -->
+    <div class="card">
+      <div class="step-header">
+        <span class="step-num">Part 4 • Type the Words (4 pts)</span>
+      </div>
+      <h2>Complete the Sentences</h2>
+      <p class="instr">Type the missing word carefully.</p>
+
+      <div class="q-item">
+        <div class="input-row">
+          <span>9. 🖊️</span>
+          <input type="text" id="t9" class="short-input" placeholder="This is / It is" />
+          <span>a pen.</span>
+        </div>
+        <div class="feedback" id="fb-q9"></div>
+      </div>
+
+      <div class="q-item">
+        <div class="input-row">
+          <span>10. 🔟 Count: one, two, ...</span>
+          <input type="text" id="t10" class="short-input" placeholder="ten" />
+          <span>!</span>
+        </div>
+        <div class="feedback" id="fb-q10"></div>
+      </div>
+
+      <div class="q-item">
+        <div class="input-row">
+          <span>11. 🐶</span>
+          <input type="text" id="t11" class="short-input" placeholder="This is / It is" />
+          <span>my pet Max.</span>
+        </div>
+        <div class="feedback" id="fb-q11"></div>
+      </div>
+
+      <div class="q-item">
+        <div class="input-row">
+          <span>12. 🛏️ It is a</span>
+          <input type="text" id="t12" class="short-input" placeholder="red / bed" />
+          <span>bed.</span>
+        </div>
+        <div class="feedback" id="fb-q12"></div>
+      </div>
+
+      <div class="actions-bar">
+        <button class="btn-primary" onclick="checkAll()">✅ Check My Homework</button>
+        <button class="btn-secondary" onclick="resetAll()">🔄 Try Again</button>
+      </div>
+    </div>
+
+    <!-- Part 5: Speaking & Mood + Send -->
+    <div class="card">
+      <div class="step-header">
+        <span class="step-num">Part 5 • Say It Aloud &amp; Send</span>
+      </div>
+      <h2>Read Aloud &amp; Tell How It Felt</h2>
+      <p class="instr">Say these two lines out loud in Brighton with Lily and Max:</p>
+      <div class="tip-box" style="margin-top:0; margin-bottom:14px;">
+        • <strong>"This is my pet."</strong> <button class="btn-listen" onclick="speakText('This is my pet.')">🔊</button><br/>
+        • <strong>"It is a red pen."</strong> <button class="btn-listen" onclick="speakText('It is a red pen.')">🔊</button>
+      </div>
+
+      <div class="q-item" style="border-top:none; padding-top:0; margin-top:0;">
+        <label style="font-weight:700; display:block; margin-bottom:6px;">Optional: Write one sentence with "This is" or "It is":</label>
+        <input type="text" id="customSentence" class="wide-input" placeholder="Example: This is my book. / It is a hen." />
+      </div>
+
+      <div class="q-item">
+        <label style="font-weight:700; display:block;">How was this homework for you, Lena?</label>
+        <div class="mood-row" id="moodRow">
+          <button type="button" class="mood-btn" onclick="pickMood(this, 'Easy & fun!')">😊 Easy &amp; fun!</button>
+          <button type="button" class="mood-btn" onclick="pickMood(this, 'Good practice!')">👍 Good practice!</button>
+          <button type="button" class="mood-btn" onclick="pickMood(this, 'A little tricky')">🤔 A little tricky</button>
+        </div>
+      </div>
+
+      <div class="summary-box" id="summaryBox">
+        <strong>Summary for sending:</strong>
+        <div id="summaryText" style="margin-top:6px; font-size:14px; color:var(--muted);">Click "Check My Homework" first to see your score and breakdown.</div>
+      </div>
+
+      <div class="actions-bar">
+        <button class="btn-primary" id="sendBtn" onclick="sendHomework()">📨 Send Homework to Teacher</button>
+      </div>
+      <div class="status-msg" id="sendStatus"></div>
+    </div>
+  </div>
+
+<script>
+  const FORMSPREE_URL = "https://formspree.io/f/xqpqnvkk";
+  const STUDENT_NAME = "Lena (Grade 3)";
+  const HOMEWORK_TITLE = "This is / It is + Phonics Short e";
+
+  const answersChoice = {
+    q1: "This is",
+    q2: "It is",
+    q3: "This is",
+    q4: "It is",
+    q5: "bed",
+    q6: "ten",
+    q7: "red",
+    q8: "pen"
+  };
+
+  const answersText = {
+    q9: ["this is"],
+    q10: ["ten"],
+    q11: ["this is"],
+    q12: ["red", "nice", "big", "small", "soft", "new"]
+  };
+
+  const state = {
+    choices: {},
+    mood: "Good practice!",
+    lastCheckedScore: 0,
+    lastBreakdown: ""
+  };
+
+  function pickEnglishVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices().filter(v => /^(en|en[-_])/i.test(v.lang));
+    if (!voices.length) return null;
+    const preferred = [
+      "Google US English",
+      "Google UK English Female",
+      "Microsoft Aria",
+      "Microsoft Jenny",
+      "Microsoft Emma",
+      "Microsoft Ava",
+      "Samantha",
+      "Karen",
+      "Daniel",
+      "Moira",
+      "Tessa"
+    ];
+    for (const name of preferred) {
+      const found = voices.find(v => v.name.includes(name));
+      if (found) return found;
+    }
+    return voices[0];
+  }
+
+  function speakText(text) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "en-US";
+    utter.rate = 0.92;
+    const voice = pickEnglishVoice();
+    if (voice) utter.voice = voice;
+    window.speechSynthesis.speak(utter);
+  }
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = () => pickEnglishVoice();
+  }
+
+  function pickChoice(qid, btn, val) {
+    state.choices[qid] = val;
+    const container = btn.parentElement;
+    container.querySelectorAll(".opt-btn").forEach(b => {
+      b.classList.remove("selected", "correct", "wrong");
+    });
+    btn.classList.add("selected");
+  }
+
+  function pickMood(btn, moodLabel) {
+    state.mood = moodLabel;
+    document.querySelectorAll(".mood-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  }
+
+  function checkAll() {
+    let score = 0;
+    const lines = [];
+
+    // Choices q1..q8
+    for (let i = 1; i <= 8; i++) {
+      const qid = "q" + i;
+      const expected = answersChoice[qid];
+      const chosen = state.choices[qid] || "";
+      const fb = document.getElementById("fb-" + qid);
+      const item = document.querySelector(`.q-item[data-qid="${qid}"]`);
+      const btns = item ? item.querySelectorAll(".opt-btn") : [];
+
+      btns.forEach(b => {
+        b.classList.remove("correct", "wrong");
+        if (b.textContent.trim() === expected) {
+          b.classList.add("correct");
+        } else if (b.textContent.trim() === chosen && chosen !== expected) {
+          b.classList.add("wrong");
+        }
+      });
+
+      if (chosen === expected) {
+        score++;
+        fb.textContent = "Great job! (" + expected + ")";
+        fb.className = "feedback ok";
+        lines.push(`${qid.toUpperCase()}: ${chosen} -> OK (1/1)`);
+      } else {
+        fb.textContent = "Answer: " + expected;
+        fb.className = "feedback bad";
+        lines.push(`${qid.toUpperCase()}: got "${chosen || "none"}", expected "${expected}" (0/1)`);
+      }
+    }
+
+    // Typed q9..q12
+    for (let i = 9; i <= 12; i++) {
+      const qid = "q" + i;
+      const el = document.getElementById("t" + i);
+      const fb = document.getElementById("fb-" + qid);
+      const raw = (el.value || "").trim().toLowerCase().replace(/\s+/g, " ");
+      const validList = answersText[qid];
+      const ok = validList.includes(raw);
+
+      if (ok) {
+        score++;
+        fb.textContent = "Nice spelling! (" + el.value.trim() + ")";
+        fb.className = "feedback ok";
+        lines.push(`${qid.toUpperCase()}: "${el.value.trim()}" -> OK (1/1)`);
+      } else {
+        const hint = i === 12 ? "red (or bed/nice/big)" : validList[0];
+        fb.textContent = "Try: " + hint;
+        fb.className = "feedback bad";
+        lines.push(`${qid.toUpperCase()}: "${el.value.trim() || "empty"}", expected "${validList[0]}" (0/1)`);
+      }
+    }
+
+    const customSent = (document.getElementById("customSentence").value || "").trim();
+    if (customSent) {
+      lines.push(`Bonus sentence: "${customSent}"`);
+    }
+
+    state.lastCheckedScore = score;
+    state.lastBreakdown = lines.join(" | ");
+    document.getElementById("scorePill").textContent = `Score: ${score} / 12`;
+    document.getElementById("summaryText").innerHTML =
+      `<strong>Score:</strong> ${score} / 12<br/>` +
+      `<strong>Mood:</strong> ${state.mood}<br/>` +
+      `<strong>Details:</strong> ${lines.join("; ")}`;
+  }
+
+  function resetAll() {
+    state.choices = {};
+    state.lastCheckedScore = 0;
+    state.lastBreakdown = "";
+    document.getElementById("scorePill").textContent = "Score: 0 / 12";
+    document.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("selected", "correct", "wrong"));
+    for (let i = 1; i <= 12; i++) {
+      const fb = document.getElementById("fb-q" + i);
+      if (fb) {
+        fb.textContent = "";
+        fb.className = "feedback";
+      }
+    }
+    for (let i = 9; i <= 12; i++) {
+      const el = document.getElementById("t" + i);
+      if (el) el.value = "";
+    }
+    document.getElementById("customSentence").value = "";
+    document.getElementById("summaryText").textContent = 'Click "Check My Homework" first to see your score and breakdown.';
+    document.getElementById("sendStatus").textContent = "";
+  }
+
+  async function sendHomework() {
+    checkAll();
+    const statusEl = document.getElementById("sendStatus");
+    statusEl.style.color = "var(--wine)";
+    statusEl.textContent = "Sending homework...";
+
+    const payload = {
+      student: STUDENT_NAME,
+      homework: HOMEWORK_TITLE,
+      score: `${state.lastCheckedScore} / 12`,
+      mood: state.mood,
+      breakdown: state.lastBreakdown
+    };
+
+    try {
+      const resp = await fetch(FORMSPREE_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (resp.ok) {
+        statusEl.style.color = "var(--green)";
+        statusEl.textContent = "✅ Homework sent! Great work today, Lena!";
+      } else {
+        statusEl.style.color = "var(--red)";
+        statusEl.textContent = "Could not send right now. Please try again in a moment.";
+      }
+    } catch (err) {
+      statusEl.style.color = "var(--red)";
+      statusEl.textContent = "Network error while sending. Check connection and try again.";
+    }
+  }
+</script>
+</body>
+</html>
